@@ -417,6 +417,12 @@ $logoutToken = isset($_SESSION['login_csrf_token']) && is_string($_SESSION['logi
             object-fit: cover;
         }
 
+        .product-details-image-link {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
         .product-image-fallback {
             width: 100%;
             height: 100%;
@@ -468,6 +474,11 @@ $logoutToken = isset($_SESSION['login_csrf_token']) && is_string($_SESSION['logi
             font-weight: 400;
             line-height: 1.2;
             overflow-wrap: anywhere;
+        }
+
+        .product-details-name-link {
+            color: inherit;
+            text-decoration: none;
         }
 
         .product-description {
@@ -711,31 +722,34 @@ $logoutToken = isset($_SESSION['login_csrf_token']) && is_string($_SESSION['logi
                         <?php
                         $imageSource = product_catalog_image_src($product['image']);
                         $productName = product_catalog_escape($product['name']);
+                        $productDetailsUrl = 'product-details.php?id=' . rawurlencode((string) $product['id']);
                         ?>
                         <article class="product-card">
                             <div class="product-image-frame">
-                                <?php if ($imageSource !== ''): ?>
-                                    <img
-                                        src="<?php echo product_catalog_escape($imageSource); ?>"
-                                        alt="<?php echo $productName; ?>"
-                                        loading="lazy"
-                                        width="640"
-                                        height="420"
-                                    >
-                                    <div class="product-image-fallback" hidden role="img" aria-label="Product image unavailable">
-                                        <span class="fallback-mark" aria-hidden="true">&#10047;</span>
-                                        <span class="fallback-label">Freshly baked</span>
-                                    </div>
-                                <?php else: ?>
-                                    <div class="product-image-fallback" role="img" aria-label="Product image unavailable">
-                                        <span class="fallback-mark" aria-hidden="true">&#10047;</span>
-                                        <span class="fallback-label">Freshly baked</span>
-                                    </div>
-                                <?php endif; ?>
+                                <a class="product-details-image-link" href="<?php echo product_catalog_escape($productDetailsUrl); ?>">
+                                    <?php if ($imageSource !== ''): ?>
+                                        <img
+                                            src="<?php echo product_catalog_escape($imageSource); ?>"
+                                            alt="<?php echo $productName; ?>"
+                                            loading="lazy"
+                                            width="640"
+                                            height="420"
+                                        >
+                                        <div class="product-image-fallback" hidden role="img" aria-label="Product image unavailable">
+                                            <span class="fallback-mark" aria-hidden="true">&#10047;</span>
+                                            <span class="fallback-label">Freshly baked</span>
+                                        </div>
+                                    <?php else: ?>
+                                        <div class="product-image-fallback" role="img" aria-label="Product image unavailable">
+                                            <span class="fallback-mark" aria-hidden="true">&#10047;</span>
+                                            <span class="fallback-label">Freshly baked</span>
+                                        </div>
+                                    <?php endif; ?>
+                                </a>
                             </div>
                             <div class="product-card-content">
                                 <p class="product-category"><?php echo product_catalog_escape($product['category_name']); ?></p>
-                                <h2><?php echo $productName; ?></h2>
+                                <h2><a class="product-details-name-link" href="<?php echo product_catalog_escape($productDetailsUrl); ?>"><?php echo $productName; ?></a></h2>
                                 <?php if (isset($product['description']) && trim((string) $product['description']) !== ''): ?>
                                     <p class="product-description"><?php echo product_catalog_escape($product['description']); ?></p>
                                 <?php endif; ?>
